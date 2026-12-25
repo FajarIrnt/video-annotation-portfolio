@@ -47,21 +47,21 @@ All 8 screenshots from the `samples/` folder, grouped below. The exported annota
 <details open>
 <summary>Pedestrian Tracking (4 images)</summary>
 
-![Pedestrian annotation sample 1](samples/pedestrian-tracking/Pedestrian_Annotation_Sample_01.png)
+![Pedestrian annotation sample](samples/pedestrian-tracking/Pedestrian_Annotation_Sample_02.png)
 
-Pedestrian tracking in CVAT, sample 1.
+Pedestrian annotation sample in CVAT.
 
-![Pedestrian annotation sample 2](samples/pedestrian-tracking/Pedestrian_Annotation_Sample_02.png)
+![Pedestrian dataset overview](samples/pedestrian-tracking/Pedestrian_dataset_overview_sample_02.png)
 
-Pedestrian tracking in CVAT, sample 2.
+Pedestrian dataset overview in CVAT.
 
-![Pedestrian annotation sample 3](samples/pedestrian-tracking/Pedestrian_Annotation_Sample_03.png)
+![Pedestrian tracking frame 11](samples/pedestrian-tracking/Pedestrian_tracking_sample_02_frame_11.png)
 
-Pedestrian tracking in CVAT, sample 3.
+Pedestrian tracking, frame 11.
 
-![Pedestrian annotation sample 4](samples/pedestrian-tracking/Pedestrian_Annotation_Sample_04.png)
+![Pedestrian tracking frame 42](samples/pedestrian-tracking/Pedestrian_tracking_sample_02_frame_42.png)
 
-Pedestrian tracking in CVAT, sample 4.
+Pedestrian tracking, frame 42 — same IDs as frame 11.
 
 </details>
 
@@ -70,19 +70,19 @@ Pedestrian tracking in CVAT, sample 4.
 
 ![Vehicle annotation sample 1](samples/vehicle-tracking/Vehicle_annotation_sample_01.png)
 
-Vehicle tracking in CVAT, sample 1.
+Vehicle annotation sample in CVAT.
 
-![Vehicle annotation sample 2](samples/vehicle-tracking/Vehicle_annotation_sample_02.png)
+![Vehicle dataset overview](samples/vehicle-tracking/Vehicle_dataset_overview_sample_01.png)
 
-Vehicle tracking in CVAT, sample 2.
+Vehicle dataset overview in CVAT.
 
-![Vehicle annotation sample 3](samples/vehicle-tracking/Vehicle_annotation_sample_03.png)
+![Vehicle tracking frame 60](samples/vehicle-tracking/Vehicle_tracking_sample_01_frame_60.png)
 
-Vehicle tracking in CVAT, sample 3.
+Vehicle tracking, frame 60.
 
-![Vehicle annotation sample 4](samples/vehicle-tracking/Vehicle_annotation_sample_04.png)
+![Vehicle tracking frame 95](samples/vehicle-tracking/Vehicle_tracking_sample_01_frame_95.png)
 
-Vehicle tracking in CVAT, sample 4.
+Vehicle tracking, frame 95 — same IDs as frame 60.
 
 </details>
 
