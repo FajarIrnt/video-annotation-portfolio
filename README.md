@@ -44,9 +44,9 @@ After annotating, I played each track back and checked:
 
 ### Annotation Examples
 
-![Pedestrian Tracking Example](images/pedestrian-tracking-example.png)
+![Pedestrian Tracking Example](samples/pedestrian-tracking/Pedestrian_Annotation_Sample_02.png)
 
-![Vehicle Tracking Example](images/vehicle-tracking-example.png)
+![Vehicle Tracking Example](samples/vehicle-tracking/Vehicle_annotation_sample_01.png)
 
 ## Limitations
 
@@ -59,6 +59,6 @@ After annotating, I played each track back and checked:
 - CVAT (Computer Vision Annotation Tool)
 - GitHub
 
-## Author
+## Contact
 
-Fajar Irianto
+Fajar Irianto — GitHub: https://github.com/FajarIrnt | LinkedIn: https://www.linkedin.com/in/fajar-irianto-1a790a349
