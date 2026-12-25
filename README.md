@@ -76,13 +76,13 @@ Vehicle annotation sample in CVAT.
 
 Vehicle dataset overview in CVAT.
 
-![Vehicle tracking frame 60](samples/vehicle-tracking/Vehicle_tracking_sample_01_frame_60.png)
+![Vehicle tracking frame 160](samples/vehicle-tracking/Vehicle_tracking_sample_01_frame_160.png)
 
-Vehicle tracking, frame 60.
+Vehicle tracking, frame 160.
 
-![Vehicle tracking frame 95](samples/vehicle-tracking/Vehicle_tracking_sample_01_frame_95.png)
+![Vehicle tracking frame 188](samples/vehicle-tracking/Vehicle_tracking_sample_01_frame_188.png)
 
-Vehicle tracking, frame 95 — same IDs as frame 60.
+Vehicle tracking, frame 188 — same IDs as frame 160.
 
 </details>
 
