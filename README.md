@@ -1,132 +1,64 @@
 # Video Annotation Portfolio — Pedestrian & Vehicle Tracking
 
-## Project Overview
+I tracked pedestrians and vehicles across video frames in CVAT (Computer Vision Annotation Tool) and exported the annotations from CVAT.
 
-A personal portfolio project demonstrating manual video annotation and object tracking using CVAT (Computer Vision Annotation Tool).
+## Problem / Task
 
-The project focuses on bounding box annotation, tracking ID consistency, object visibility, and occlusion handling across video frames.
+A single labeled frame does not tell a model that the person in frame 10 is the same person in frame 50. The task was to draw a bounding box on each pedestrian and vehicle in every frame and keep one tracking ID on the same object from the frame it enters to the frame it leaves.
 
-## Dataset
+## Method
 
-- Pedestrian tracking video sample
-- Vehicle tracking video sample
-- Bounding box annotation
-- Object tracking across consecutive frames
-- CVAT annotation exports in ZIP format
+1. Opened the sample videos in CVAT.
+2. Drew a bounding box around each pedestrian and vehicle.
+3. Moved frame by frame and adjusted each box to follow the object.
+4. Checked the tracks for ID switches, missing boxes, and wrong labels.
+5. Exported the annotations from CVAT in ZIP format.
 
-## Annotation Categories
+### Tracking Rules
 
-### Pedestrian Tracking
+- One object keeps one tracking ID for the whole video. I did not reuse an ID for a different object.
+- When two objects cross paths, I followed each object through the crossing and checked that the IDs did not swap.
+- A new object entering the frame gets a new ID. An object that leaves the frame ends its track there.
+- Each box stays tight to the visible edges of the object in that frame.
 
-- Person bounding box annotation
-- Tracking ID consistency
-- Object visibility and occlusion handling
+### Occlusion Handling
 
-### Vehicle Tracking
+- When another object partly covers the tracked object, I boxed only the visible part and kept the same ID.
+- When the object is fully hidden for a short time and then reappears in the expected place, I kept the same ID and marked the hidden frames as occluded instead of starting a new track.
+- When I could not tell whether the reappearing object was the same one, I ended the old track and started a new ID rather than guess.
 
-- Vehicle bounding box annotation
-- Tracking ID consistency
-- Partial occlusion handling
-- Tracking continuity across frames
+### Temporal Check
 
-## Workflow
+After annotating, I played each track back and checked:
 
-1. Prepared video samples for annotation practice.
-2. Created annotation tasks in CVAT.
-3. Configured labels for pedestrians and vehicles.
-4. Drew bounding boxes around visible objects.
-5. Maintained tracking IDs across frames.
-6. Reviewed object visibility and occlusion.
-7. Checked annotation consistency and exported results.
+- The box follows the object without jumping to a different object.
+- The ID stays the same across the whole track, with no switches at crossings.
+- No frame is missing a box while the object is visible.
+- Box size changes smoothly as the object moves closer or farther away, with no sudden jumps.
 
-## Quality Check
+## Results
 
-- Checked bounding box placement.
-- Checked label consistency.
-- Reviewed tracking ID continuity.
-- Reviewed partially occluded objects.
-- Checked annotations across multiple frames.
+- Pedestrian tracking sample annotated in CVAT, with bounding boxes and tracking IDs checked frame by frame.
+- Vehicle tracking sample annotated in CVAT, with bounding boxes and tracking IDs checked frame by frame.
+- CVAT annotation exports saved in this repository in ZIP format.
 
----
+### Annotation Examples
 
-## Examples
+![Pedestrian Tracking Example](images/pedestrian-tracking-example.png)
 
-## 1. Pedestrian Tracking
+![Vehicle Tracking Example](images/vehicle-tracking-example.png)
 
-This sample demonstrates pedestrian annotation and tracking across video frames.
+## Limitations
 
-### Annotation Example
-
-![Pedestrian Annotation](samples/pedestrian-tracking/Pedestrian_Annotation_Sample_02.png)
-
-### Dataset Overview
-
-![Pedestrian Dataset Overview](samples/pedestrian-tracking/Pedestrian_dataset_overview_sample_02.png)
-
-### Tracking Across Frames
-
-**Frame 11**
-
-![Pedestrian Tracking Frame 11](samples/pedestrian-tracking/Pedestrian_tracking_sample_02_frame_11.png)
-
-**Frame 42**
-
-![Pedestrian Tracking Frame 42](samples/pedestrian-tracking/Pedestrian_tracking_sample_02_frame_42.png)
-
-### Annotation Export
-
-[Download Pedestrian Tracking Annotations (ZIP)](annotations/Pedestrian_Tracking_Sample_02.zip)
-
----
-
-## 2. Vehicle Tracking
-
-This sample demonstrates vehicle annotation and tracking in an urban street scene, including tracking continuity and partial occlusion.
-
-### Annotation Example
-
-![Vehicle Annotation](samples/vehicle-tracking/Vehicle_annotation_sample_01.png)
-
-### Dataset Overview
-
-![Vehicle Dataset Overview](samples/vehicle-tracking/Vehicle_dataset_overview_sample_01.png)
-
-### Tracking Across Frames
-
-**Frame 160**
-
-![Vehicle Tracking Frame 160](samples/vehicle-tracking/Vehicle_tracking_sample_01_frame_160.png)
-
-**Frame 188**
-
-![Vehicle Tracking Frame 188](samples/vehicle-tracking/Vehicle_tracking_sample_01_frame_188.png)
-
-### Annotation Export
-
-[Download Vehicle Tracking Annotations (ZIP)](annotations/Vehicle_tracking_sample_01.zip)
-
----
-
-## Video Sources
-
-**Vehicle Tracking**
-
-[Vehicle Tracking Video — Pexels](https://www.pexels.com/video/trafik-akisi-19696723/)
-
-**Pedestrian Tracking**
-
-[Pedestrian Tracking Video — Pexels](https://www.pexels.com/video/aerial-view-of-people-walking-in-open-space-37473200/)
-
-The original footage belongs to its respective creator. Annotations were created separately for personal practice and portfolio demonstration.
+- This is a small practice project with sample videos. It shows how I track objects and check IDs. It is not production-scale video annotation.
+- I annotated and checked the data myself, so there was no second annotator to compare against.
+- Fully hidden objects are a judgment call. Where identity was unclear, I started a new track, which can split one object into two tracks.
 
 ## Tools
 
-- CVAT
-- Pexels
+- CVAT (Computer Vision Annotation Tool)
+- GitHub
 
-## Project Scope
+## Author
 
-This is a personal learning portfolio focused on video annotation, object tracking, and annotation quality checking.
-
-The exported ZIP files contain annotation data in XML format. They are not rendered MP4 videos with bounding boxes overlaid on the footage.
-
+Fajar Irianto
