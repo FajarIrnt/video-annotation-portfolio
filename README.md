@@ -10,54 +10,101 @@ A single labeled frame does not tell a model that the person in frame 10 is the 
 
 1. Opened the sample videos in CVAT.
 2. Drew a bounding box around each pedestrian and vehicle.
-3. Moved frame by frame and adjusted each box to follow the object.
-4. Checked the tracks for ID switches, missing boxes, and wrong labels.
-5. Exported the annotations from CVAT in ZIP format.
+3. Assigned a tracking ID to each object and kept that ID on the object across frames.
+4. Corrected boxes on key frames where the object moved, changed size, or was partly hidden.
+5. Played the annotated sequence back to check the boxes and IDs before export.
 
 ### Tracking Rules
 
-- One object keeps one tracking ID for the whole video. I did not reuse an ID for a different object.
-- When two objects cross paths, I followed each object through the crossing and checked that the IDs did not swap.
-- A new object entering the frame gets a new ID. An object that leaves the frame ends its track there.
-- Each box stays tight to the visible edges of the object in that frame.
+- One object, one ID. The ID stays on the object for every frame it appears in.
+- When an object leaves the frame, its track ends. If a new object enters later, it gets a new ID. IDs are not reused.
+- The box follows the object, not the background. If the object moves, the box moves with it.
+- Draw the box tight to the visible edges of the object in each frame.
 
-### Occlusion Handling
+### Occlusion
 
-- When another object partly covers the tracked object, I boxed only the visible part and kept the same ID.
-- When the object is fully hidden for a short time and then reappears in the expected place, I kept the same ID and marked the hidden frames as occluded instead of starting a new track.
-- When I could not tell whether the reappearing object was the same one, I ended the old track and started a new ID rather than guess.
+When one object passes in front of another, part of the object behind is hidden. In that case I box only the visible part and keep the same ID, so the track continues when the object becomes fully visible again. I do not guess the hidden part of the box.
 
 ### Temporal Check
 
-After annotating, I played each track back and checked:
-
-- The box follows the object without jumping to a different object.
-- The ID stays the same across the whole track, with no switches at crossings.
-- No frame is missing a box while the object is visible.
-- Box size changes smoothly as the object moves closer or farther away, with no sudden jumps.
+After annotating, I play the sequence back at normal speed and step through the frames where objects cross or are partly hidden. I check for three things: the box stays on the object, the ID does not jump to a different object, and no frame is missing a box for a visible object. Any frame that fails is corrected before export.
 
 ## Results
 
-- Pedestrian tracking sample annotated in CVAT, with bounding boxes and tracking IDs checked frame by frame.
-- Vehicle tracking sample annotated in CVAT, with bounding boxes and tracking IDs checked frame by frame.
-- CVAT annotation exports saved in this repository in ZIP format.
+The annotated examples below show pedestrian tracking and vehicle tracking in CVAT, with a bounding box and tracking ID on each object.
 
-### Annotation Examples
+### What this work shows
 
-![Pedestrian Tracking Example](samples/pedestrian-tracking/Pedestrian_Annotation_Sample_02.png)
+- One ID per object for the whole video, never reused after the object leaves.
+- ID swap check at crossings: playback and frame stepping where objects cross, so an ID does not jump to the other object.
+- Occlusion handling: box the visible part only and keep the same ID until the object is fully visible again.
+- Temporal check by playback before export, plus tight boxes on visible edges in each frame.
 
-![Vehicle Tracking Example](samples/vehicle-tracking/Vehicle_annotation_sample_01.png)
+### Gallery
+
+All 8 screenshots from the `samples/` folder, grouped below. The exported annotation files are listed under Annotation Exports.
+
+<details open>
+<summary>Pedestrian Tracking (4 images)</summary>
+
+![Pedestrian annotation sample 1](samples/pedestrian-tracking/Pedestrian_Annotation_Sample_01.png)
+
+Pedestrian tracking in CVAT, sample 1.
+
+![Pedestrian annotation sample 2](samples/pedestrian-tracking/Pedestrian_Annotation_Sample_02.png)
+
+Pedestrian tracking in CVAT, sample 2.
+
+![Pedestrian annotation sample 3](samples/pedestrian-tracking/Pedestrian_Annotation_Sample_03.png)
+
+Pedestrian tracking in CVAT, sample 3.
+
+![Pedestrian annotation sample 4](samples/pedestrian-tracking/Pedestrian_Annotation_Sample_04.png)
+
+Pedestrian tracking in CVAT, sample 4.
+
+</details>
+
+<details>
+<summary>Vehicle Tracking (4 images)</summary>
+
+![Vehicle annotation sample 1](samples/vehicle-tracking/Vehicle_annotation_sample_01.png)
+
+Vehicle tracking in CVAT, sample 1.
+
+![Vehicle annotation sample 2](samples/vehicle-tracking/Vehicle_annotation_sample_02.png)
+
+Vehicle tracking in CVAT, sample 2.
+
+![Vehicle annotation sample 3](samples/vehicle-tracking/Vehicle_annotation_sample_03.png)
+
+Vehicle tracking in CVAT, sample 3.
+
+![Vehicle annotation sample 4](samples/vehicle-tracking/Vehicle_annotation_sample_04.png)
+
+Vehicle tracking in CVAT, sample 4.
+
+</details>
+
+<details>
+<summary>Annotation Exports (2 ZIP files)</summary>
+
+Exported annotation files from CVAT, as stored in the `annotations/` folder:
+
+- [CVAT_Annotation_pedestrian-tracking.zip](annotations/CVAT_Annotation_pedestrian-tracking.zip)
+- [CVAT_Annotation_vehicle-tracking.zip](annotations/CVAT_Annotation_vehicle-tracking.zip)
+
+</details>
 
 ## Limitations
 
-- This is a small practice project with sample videos. It shows how I track objects and check IDs. It is not production-scale video annotation.
-- I annotated and checked the data myself, so there was no second annotator to compare against.
-- Fully hidden objects are a judgment call. Where identity was unclear, I started a new track, which can split one object into two tracks.
+- This is a personal practice project on sample videos, not client production work.
+- I annotated and checked the sequences myself. There was no second reviewer and no measured agreement or accuracy score.
+- The examples show short sample clips. They do not cover every case, such as night scenes, heavy rain, or dense crowds.
 
 ## Tools
 
-- CVAT (Computer Vision Annotation Tool)
-- GitHub
+CVAT.
 
 ## Contact
 
